@@ -64,12 +64,13 @@ body{margin:0;background:var(--navy);color:#fff;font-family:system-ui,-apple-sys
 .car{position:relative;max-width:1100px;margin:auto}
 .track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 24px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.card{flex:none;width:270px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:transform .25s;animation:up .5s both}
+.card{flex:none;width:270px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:transform .25s;animation:up .5s both;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-8px)}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 .thumb{height:150px;display:grid;place-items:center;font-size:3.4rem}
-.card .bd{padding:16px}.card h4{margin:0 0 6px}.card p{margin:0 0 14px;color:#667;font-size:.88rem}
-.card .btn{padding:8px 16px;font-size:.85rem}
+.card .bd{padding:16px;display:flex;flex-direction:column;flex:1}
+.card h4{margin:0 0 6px}.card p{margin:0 0 14px;color:#667;font-size:.88rem}
+.card .btn{padding:8px 16px;font-size:.85rem;margin-top:auto;align-self:flex-start}
 .arr{position:absolute;top:45%;width:40px;height:40px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:1.1rem;cursor:pointer;z-index:2;box-shadow:0 6px 16px rgba(37,99,235,.4)}
 .arr.l{left:-14px}.arr.r{right:-14px}
 /* contact */
@@ -174,16 +175,121 @@ footer{text-align:center;padding:30px;color:#889;font-size:.85rem}
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const data={
-projects:[["🌐","VLAN Campus Network","Multi-VLAN design with inter-VLAN routing and ACLs.","#dbeafe,#93c5fd"],["📡","SNMP Monitoring Lab","Manager and agent on two Debian VMs.","#dcfce7,#86efac"],["🛡️","Group Policy Setup","Active Directory OUs and GPOs for IT, Admin and Staff.","#fef3c7,#fcd34d"],["🖥️","Home Lab Server","DNS, web and file sharing on Linux.","#fce7f3,#f9a8d4"],["☁️","Cloud Migration Study","Moving a small office network to the cloud.","#e0e7ff,#a5b4fc"],["✨","This Portfolio","Built with plain HTML, CSS and JS.","#ccfbf1,#5eead4"]],
-certs:[["📜","CCNA","Cisco Certified Network Associate.","#fee2e2,#fca5a5"],["📜","Linux Essentials","Linux fundamentals certificate.","#e0f2fe,#7dd3fc"],["📜","Cloud Practitioner","Cloud basics certification.","#ede9fe,#c4b5fd"],["📜","Network Security","Security fundamentals course.","#dcfce7,#86efac"],["📜","Python Basics","Scripting for automation.","#fef9c3,#fde047"],["📜","Windows Server","Server administration course.","#ffedd5,#fdba74"]],
-awards:[["🏆","Best Lab Project","Awarded by the faculty.","#fef3c7,#fcd34d"],["🥈","Networking Contest","2nd place, regional contest.","#e0e7ff,#a5b4fc"],["🎖️","Dean’s List","Academic excellence.","#dcfce7,#86efac"],["🏅","Hackathon Finalist","Top 10 finalist.","#fce7f3,#f9a8d4"],["⭐","Student Leader","Tech club leadership.","#dbeafe,#93c5fd"]]};
-function show(k){$("#track").innerHTML=data[k].map((c,i)=>`<div class="card" style="animation-delay:${i*70}ms"><div class="thumb" style="background:linear-gradient(135deg,${c[3]})">${c[0]}</div><div class="bd"><h4>${c[1]}</h4><p>${c[2]}</p><button class="btn" data-i="${i}">Details</button></div></div>`).join("");$("#track").scrollLeft=0;$("#track").dataset.k=k}
-$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));show(b.dataset.k)};
-$("#track").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=data[$("#track").dataset.k][b.dataset.i];$("#mt").textContent=c[1];$("#md").textContent=c[2]+" Add your own details, link or screenshots here.";$("#modal").classList.add("open")};
-$("#mc").onclick=()=>$("#modal").classList.remove("open");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("open")};
-$(".arr.l").onclick=()=>$("#track").scrollBy({left:-300,behavior:"smooth"});$(".arr.r").onclick=()=>$("#track").scrollBy({left:300,behavior:"smooth"});
+const data = {
+  projects: [
+    {
+      icon: "🌐",
+      title: "VLAN Campus Network",
+      short: "Multi-VLAN design with inter-VLAN routing and ACLs.",
+      colors: "#dbeafe,#93c5fd",
+      details: "Designed a segmented enterprise campus topology using Cisco Packet Tracer and GNS3 with VLSM, EtherChannel, STP, Port Security, Router-on-a-Stick, and Extended ACLs to isolate department traffic.",
+      img: "",
+      link: ""
+    },
+    {
+      icon: "📡",
+      title: "SNMP Monitoring Lab",
+      short: "Manager and agent on two Debian VMs.",
+      colors: "#dcfce7,#86efac",
+      details: "Configured SNMP polling, traps, and Centreon NMS monitoring across Linux and Windows Server hosts with Wireshark packet verification.",
+      img: "",
+      link: ""
+    },
+    {
+      icon: "🛡️",
+      title: "Group Policy Setup",
+      short: "Active Directory OUs and GPOs for IT, Admin and Staff.",
+      colors: "#fef3c7,#fcd34d",
+      details: "Built a Windows Server Active Directory domain (gp2a.com) with structured OUs, role-based GPOs, UAC controls, and Samba domain join integration on Linux.",
+      img: "",
+      link: ""
+    },
+    {
+      icon: "🖥️",
+      title: "Home Lab Server",
+      short: "DNS, web and file sharing on Linux.",
+      colors: "#fce7f3,#f9a8d4",
+      details: "Deployed Ubuntu/Debian servers running DHCP, DNS, TFTP, IIS/Apache HTTPS, and Samba file sharing inside VirtualBox and VMware Workstation.",
+      img: "",
+      link: ""
+    },
+    {
+      icon: "☁️",
+      title: "Dual-Site HQ & Branch VPN",
+      short: "eBGP routing and Site-to-Site IPsec VPN in GNS3.",
+      colors: "#e0e7ff,#a5b4fc",
+      details: "Connected HQ and Branch topologies using eBGP, Site-to-Site IPsec VPN tunnels, Active Directory DNS/DHCP, and trusted local HTTPS via mkcert and XAMPP.",
+      img: "",
+      link: ""
+    },
+    {
+      icon: "✨",
+      title: "This Portfolio",
+      short: "Built with plain HTML, CSS and JS.",
+      colors: "#ccfbf1,#5eead4",
+      details: "Scroll-driven personal portfolio featuring interactive headings, cursor-tracking mascot nav, animated folder stats, and a tabbed project modal.",
+      img: "",
+      link: ""
+    }
+  ],
+  certs: [
+    { icon: "📜", title: "CCNA", short: "Cisco Certified Network Associate.", colors: "#fee2e2,#fca5a5", details: "Add your completion date, credential ID, or issuing organization here.", img: "", link: "" },
+    { icon: "📜", title: "Linux Essentials", short: "Linux fundamentals certificate.", colors: "#e0f2fe,#7dd3fc", details: "Add your completion date or certificate image here.", img: "", link: "" },
+    { icon: "📜", title: "Cloud Practitioner", short: "Cloud basics certification.", colors: "#ede9fe,#c4b5fd", details: "Add your completion date or certificate image here.", img: "", link: "" },
+    { icon: "📜", title: "Network Security", short: "Security fundamentals course.", colors: "#dcfce7,#86efac", details: "Add your completion date or certificate image here.", img: "", link: "" },
+    { icon: "📜", title: "Python Basics", short: "Scripting for automation.", colors: "#fef9c3,#fde047", details: "Add your completion date or certificate image here.", img: "", link: "" },
+    { icon: "📜", title: "Windows Server", short: "Server administration course.", colors: "#ffedd5,#fdba74", details: "Add your completion date or certificate image here.", img: "", link: "" }
+  ],
+  awards: [
+    { icon: "🏆", title: "Best Lab Project", short: "Awarded by the faculty.", colors: "#fef3c7,#fcd34d", details: "Add the event name, year, and project summary here.", img: "", link: "" },
+    { icon: "🥈", title: "Networking Contest", short: "2nd place, regional contest.", colors: "#e0e7ff,#a5b4fc", details: "Add the competition details and team role here.", img: "", link: "" },
+    { icon: "🎖️", title: "Dean’s List", short: "Academic excellence.", colors: "#dcfce7,#86efac", details: "Add the semester and GPA details here.", img: "", link: "" },
+    { icon: "🏅", title: "Hackathon Finalist", short: "Top 10 finalist.", colors: "#fce7f3,#f9a8d4", details: "Add the hackathon name and your role here.", img: "", link: "" },
+    { icon: "⭐", title: "Student Leader", short: "Tech club leadership.", colors: "#dbeafe,#93c5fd", details: "Add your club name and responsibilities here.", img: "", link: "" }
+  ]
+};
+
+function show(k) {
+  $("#track").innerHTML = data[k].map((c, i) => `
+    <div class="card" style="animation-delay:${i * 70}ms">
+      <div class="thumb" style="background:linear-gradient(135deg,${c.colors})">${c.img ? `<img src="${c.img}" alt="${c.title}" style="width:100%;height:100%;object-fit:cover">` : c.icon}</div>
+      <div class="bd">
+        <h4>${c.title}</h4>
+        <p>${c.short}</p>
+        <button class="btn" data-i="${i}">Details</button>
+      </div>
+    </div>
+  `).join("");
+  $("#track").scrollLeft = 0;
+  $("#track").dataset.k = k;
+}
+
+$("#tabs").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $$("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  show(b.dataset.k);
+};
+
+$("#track").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const c = data[$("#track").dataset.k][b.dataset.i];
+  $("#mt").textContent = c.title;
+  $("#md").innerHTML = `
+    ${c.img ? `<img src="${c.img}" alt="${c.title}" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:0 0 14px">` : ""}
+    <p style="margin:0 0 16px;color:#445;line-height:1.6">${c.details}</p>
+    ${c.link ? `<a class="btn" href="${c.link}" target="_blank" rel="noopener" style="margin-right:8px">↗ View Link</a>` : ""}
+  `;
+  $("#modal").classList.add("open");
+};
+
+$("#mc").onclick = () => $("#modal").classList.remove("open");
+$("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.remove("open"); };
+$(".arr.l").onclick = () => $("#track").scrollBy({ left: -300, behavior: "smooth" });
+$(".arr.r").onclick = () => $("#track").scrollBy({ left: 300, behavior: "smooth" });
 show("projects");
+
 // interactive heading letters
 (function(){const h=$("#wel");let i=0;["Welcome to","my portfolio"].forEach((line,li)=>{if(li){const br=document.createElement("br");br.className="mb";h.append(br);h.append(document.createTextNode(" "))}line.split("").forEach(ch=>{if(ch===" "){h.append(document.createTextNode(" "));return}const sp=document.createElement("span");sp.textContent=ch;sp.setAttribute("aria-hidden","true");sp.style.setProperty("--i",i++);h.append(sp)})})})();
 // nav pill + face
