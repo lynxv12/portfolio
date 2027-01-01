@@ -267,6 +267,15 @@ $("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.
 $(".arr.l").onclick = () => $("#track").scrollBy({ left: -300, behavior: "smooth" });
 $(".arr.r").onclick = () => $("#track").scrollBy({ left: 300, behavior: "smooth" });
 show("projects");
+// Populate folder preview papers with actual images from data
+[["projects", 0], ["certs", 1], ["awards", 2]].forEach(([key, idx]) => {
+  const folder = $$("#stats .folder")[idx];
+  if (!folder) return;
+  const imgs = data[key].filter(c => c.img).slice(0, 2);
+  folder.querySelectorAll(".paper").forEach((paper, i) => {
+    if (imgs[i]) paper.innerHTML = `<img src="${imgs[i].img}" alt="">`;
+  });
+});
 
 // interactive heading letters
 (function(){const h=$("#wel");let i=0;["Welcome to","my portfolio"].forEach((line,li)=>{if(li){const br=document.createElement("br");br.className="mb";h.append(br);h.append(document.createTextNode(" "))}line.split("").forEach(ch=>{if(ch===" "){h.append(document.createTextNode(" "));return}const sp=document.createElement("span");sp.textContent=ch;sp.setAttribute("aria-hidden","true");sp.style.setProperty("--i",i++);h.append(sp)})})})();
