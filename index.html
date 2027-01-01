@@ -312,7 +312,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+"s";io.observe(el)});
 // forms (demo, in page only)
 $("#send").onclick=()=>{const n=$("#n1").value.trim();$("#st1").textContent=n&&$("#m1").value.trim()?`Thanks, ${n}! Connect a backend such as Formspree to deliver messages.`:"Please enter your name and a message.";};
-const cms=[["Alex","Love the design! Very clean."],["Sam","Great projects, keep going!"]];
+const cms=[];
 function drawC(){$("#cnt").textContent="("+cms.length+")";$("#cms").innerHTML="";cms.forEach(c=>{const d=document.createElement("div");d.className="cm";const i=document.createElement("i");i.textContent=c[0][0].toUpperCase();const b=document.createElement("div");const s=document.createElement("b");s.textContent=c[0];const p=document.createElement("p");p.textContent=c[1];b.append(s,p);d.append(i,b);$("#cms").append(d)})}
 $("#post").onclick=()=>{const n=$("#n2").value.trim()||"Guest",m=$("#m2").value.trim();if(!m)return;cms.unshift([n,m]);$("#m2").value="";drawC()};
 drawC();$("#y").textContent=new Date().getFullYear();onScroll();
