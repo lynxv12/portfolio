@@ -267,10 +267,17 @@ $("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.
 $(".arr.l").onclick = () => $("#track").scrollBy({ left: -300, behavior: "smooth" });
 $(".arr.r").onclick = () => $("#track").scrollBy({ left: 300, behavior: "smooth" });
 show("projects");
-// Populate folder preview papers with actual images from data
 [["projects", 0], ["certs", 1], ["awards", 2]].forEach(([key, idx]) => {
   const folder = $$("#stats .folder")[idx];
   if (!folder) return;
+
+  const total = data[key].length;
+  // Use this instead if you only want completed items (no "In Progress" / "Coming Soon"):
+  // const total = data[key].filter(c => !c.status).length;
+
+  const numEl = folder.querySelector("[data-n]");
+  if (numEl) numEl.dataset.n = total;
+
   const imgs = data[key].filter(c => c.img).slice(0, 2);
   folder.querySelectorAll(".paper").forEach((paper, i) => {
     if (imgs[i]) paper.innerHTML = `<img src="${imgs[i].img}" alt="">`;
